@@ -14,10 +14,10 @@ import com.pedropathing.geometry.Pose;
 @Autonomous(name = "Pedro Pathing Autonomous", group = "Autonomous")
 @Configurable // Panels
 public class PedroAutonomous extends OpMode {
-    private TelemetryManager panelsTelemetry; // Panels Telemetry instance
-    public Follower follower; // Pedro Pathing follower instance
-    private int pathState; // Current autonomous path state (state machine)
-    private Paths paths; // Paths defined in the Paths class
+    private TelemetryManager panelsTelemetry;
+    public Follower follower;
+    private int pathState;
+    private Paths paths;
 
     private int state = 0;
 
@@ -36,11 +36,11 @@ public class PedroAutonomous extends OpMode {
 
     @Override
     public void loop() {
-        follower.update(); // Update Pedro Pathing
+        follower.update();
         ;
-        autonomousPathUpdate(); // Update autonomous state machine
+        autonomousPathUpdate();
 
-        // Log values to Panels and Driver Station
+        
         panelsTelemetry.debug("Path State", pathState);
         panelsTelemetry.debug("X", follower.getPose().getX());
         panelsTelemetry.debug("Y", follower.getPose().getY());
