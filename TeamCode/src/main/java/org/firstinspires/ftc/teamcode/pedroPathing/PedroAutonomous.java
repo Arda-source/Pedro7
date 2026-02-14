@@ -40,7 +40,7 @@ public class PedroAutonomous extends OpMode {
         ;
         autonomousPathUpdate();
 
-        
+
         panelsTelemetry.debug("Path State", pathState);
         panelsTelemetry.debug("X", follower.getPose().getX());
         panelsTelemetry.debug("Y", follower.getPose().getY());
